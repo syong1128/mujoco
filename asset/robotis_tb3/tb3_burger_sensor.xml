@@ -1,5 +1,5 @@
-<mujoco model="turtlebot3_burger">
-  <compiler angle="radian" meshdir="/data/jinsup/js_mujoco/asset/robotis_tb3/assets" autolimits="true"/>
+<mujoco model="turtlebot3">
+  <compiler angle="radian" meshdir="assets"/>
 
   <option integrator="implicitfast"/>
 
@@ -62,13 +62,14 @@
       <body name="lidar_mount" pos="-0.032 0 0.172">
         <body name="laser_link" pos="0 0 0">
           <geom type="mesh" mesh="lidar" rgba="0.1 0.1 0.1 1" pos="0 0 0"/>
-          <replicate count="360" euler="0 0 1">
+          <replicate count="360" euler="0 0 0.01745329252">
             <site name="rf"
                   size="0.001 0.001 0.001"
                   rgba="0 0 0 0"
-                  pos="0.0 0.0 0.03"
+                  pos="0.0 0.0 0.12"
                   zaxis="1 0 0"/>
           </replicate>
+
         </body>
       </body>
 
@@ -83,7 +84,7 @@
 
   <sensor>
     <!-- LiDAR -->
-    <rangefinder name="laser" site="rf" cutoff="3.0"/>
+    <rangefinder name="laser" site="rf" cutoff="15.0"/>
 
     <!-- IMU -->
     <accelerometer name="accelerometer" site="imu"/>
